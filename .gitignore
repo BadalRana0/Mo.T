@@ -1,0 +1,18 @@
+# Local finance data and browser exports
+*.json
+*.csv
+*.backup
+*.bak
+.DS_Store
+Thumbs.db
+
+# Tooling / editor noise
+.vscode/
+.idea/
+
+.env
+.env.*
+!.env.example
+node_modules/
+dist/
+build/
