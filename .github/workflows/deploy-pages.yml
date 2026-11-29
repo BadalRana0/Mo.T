@@ -24,13 +24,25 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Validate JavaScript syntax
+        run: |
+          for file in app.js app-*.js; do
+            node --check "$file"
+          done
+
+      - name: Prepare Pages artifact
+        run: |
+          mkdir -p _site
+          cp index.html app.js app-*.js styles-*.css .nojekyll _site/
+          if [ -d assets ]; then cp -R assets _site/assets; fi
+
       - name: Configure Pages
         uses: actions/configure-pages@v5
 
       - name: Upload static site
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: _site
 
       - name: Deploy to GitHub Pages
         id: deployment
